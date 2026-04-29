@@ -117,16 +117,55 @@ input:focus {
     width: 100%;
 }
 
-@media (max-width: 850px) {
+@media (max-width: 600px) {
+    html {
+        font-size: 75%; /* Slightly smaller for mobile */
+    }
+
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        max-width: 100%;
+    }
+
     .calculator-row {
         flex-direction: column;
+        gap: 0; /* Gap handled by separators */
     }
-    .separator {
-        transform: rotate(90deg);
-        margin: 10px 0;
-    }
+
     .calc-card {
         width: 100%;
+        max-width: 320px; /* Prevent cards from being too wide/stretched on mobile */
+        margin: 0 auto;
+    }
+
+    .separator {
+        transform: none;
+        margin: 15px 0;
+        font-size: 1.2rem;
+        opacity: 0.3;
+    }
+
+    .settings-card {
+        max-width: 320px;
+        margin: 0 auto 20px;
+    }
+
+    .settings-card .input-group {
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .step-title {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    header h1 {
+        font-size: 1.8rem;
     }
 }
 
