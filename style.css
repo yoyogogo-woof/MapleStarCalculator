@@ -1,0 +1,192 @@
+:root {
+    --bg-color: #000000;
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --primary-glow: #ffffff;
+    --accent-glow: #ffffff;
+    --text-main: #ffffff;
+    --text-dim: #a0a0a0;
+    --glass-border: rgba(255, 255, 255, 0.15);
+    --locked-bg: rgba(255, 255, 255, 0.03);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Noto Sans TC', sans-serif;
+}
+
+html {
+    font-size: 80%;
+}
+
+body {
+    background: radial-gradient(circle at center, #1a1a1a 0%, #000000 100%);
+    min-height: 100vh;
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 900px;
+    z-index: 1;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+header h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    background: linear-gradient(to right, #fff, #888);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+}
+
+.glass {
+    background: var(--card-bg);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.settings-card {
+    margin-bottom: 25px;
+    width: 100%;
+}
+
+.step-title {
+    margin-bottom: 15px;
+    text-align: left; /* Ensure left alignment */
+}
+
+.step-title h2 {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--accent-glow);
+}
+
+.input-group, .input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+input {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    padding: 10px 15px;
+    color: white;
+    font-size: 1.1rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+input:focus {
+    border-color: var(--primary-glow);
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.unit, .label {
+    margin-left: 10px;
+    color: var(--text-dim);
+}
+
+.hint {
+    margin-top: 12px;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.calculator-row {
+    display: flex;
+    align-items: stretch; /* Change from center to stretch for equal height */
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+}
+
+@media (max-width: 850px) {
+    .calculator-row {
+        flex-direction: column;
+    }
+    .separator {
+        transform: rotate(90deg);
+        margin: 10px 0;
+    }
+    .calc-card {
+        width: 100%;
+    }
+}
+
+.separator {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.2);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+}
+
+.calc-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+.sub-label {
+    font-size: 0.8rem;
+    color: var(--accent-glow);
+    height: 1.2rem;
+    margin-top: -5px;
+}
+
+.card-title h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    min-height: 1.5em; /* Prevent wrapping from affecting height too much */
+}
+
+.input-container {
+    display: flex;
+    align-items: center;
+}
+
+.input-container input {
+    width: 100%;
+}
+
+.highlight {
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+footer {
+    text-align: center;
+    margin-top: 50px;
+    color: var(--text-dim);
+    font-size: 0.8rem;
+    opacity: 0.5;
+}
+
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type=number] {
+  -moz-appearance: textfield;
+}
